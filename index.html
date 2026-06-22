@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxottica DW — Policy Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --gold-dark: #8B6914;
+      --black: #111111;
+      --dark: #1A1A1A;
+      --dark-2: #242424;
+      --dark-3: #2E2E2E;
+      --text: #F0EDE8;
+      --text-muted: #9A9590;
+      --text-dim: #5C5A56;
+      --border: rgba(201,168,76,0.15);
+      --border-hover: rgba(201,168,76,0.4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand {
+      text-align: left;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    .gold-line {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.25rem auto;
+      opacity: 0.5;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin: 2rem 0 0.75rem;
+      padding-left: 2px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1rem 1.25rem;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-info { flex: 1; }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-dim);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .card-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      background: var(--dark);
+    }
+
+    .card.open .card-body {
+      display: block;
+    }
+
+    /* BADGES */
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .badge-inw { background: rgba(74,147,61,0.15); color: #6FCF58; border: 1px solid rgba(74,147,61,0.3); }
+    .badge-oow { background: rgba(201,100,60,0.15); color: #F08060; border: 1px solid rgba(201,100,60,0.3); }
+    .badge-ute { background: rgba(96,140,210,0.15); color: #7AABF0; border: 1px solid rgba(96,140,210,0.3); }
+    .badge-rx  { background: rgba(180,130,220,0.15); color: #C89AEA; border: 1px solid rgba(180,130,220,0.3); }
+    .badge-na  { background: rgba(120,120,120,0.1); color: var(--text-muted); border: 1px solid rgba(120,120,120,0.2); }
+
+    /* ROWS */
+    .row {
+      display: flex;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 13px;
+    }
+
+    .row:last-child { border-bottom: none; }
+
+    .row-label {
+      font-weight: 500;
+      color: var(--gold-light);
+      min-width: 100px;
+      flex-shrink: 0;
+    }
+
+    .row-val {
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* NOTE */
+    .note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(201,168,76,0.07);
+      border-left: 2px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.5px;
+    }
+
+    .footer span { color: var(--gold); opacity: 0.7; }
+
+    @media (max-width: 480px) {
+      .container { padding: 2rem 1rem 3rem; }
+      .brand-name { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="container">
+
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><line x1="11" y1="12" x2="13" y2="12"/></svg>
+        </div>
+        <div class="brand">
+          <div class="brand-name">Luxottica</div>
+          <div class="brand-sub">DW Policy Guide</div>
+        </div>
+      </div>
+      <div class="gold-line"></div>
+      <p class="header-desc">Guia de procedimentos para atendimento — Meta Glasses.<br>Clique em cada card para ver os detalhes.</p>
+    </header>
+
+    <p class="section-label">Com RX — por canal de compra</p>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Lojas físicas e Online (Lux / revendedores)</div>
+          <div class="card-meta">Dano: Lenses</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge badge-ute">UTE</span>
+          <span class="badge badge-inw">INW</span>
+          <span class="badge badge-oow">OOW</span>
+        </div>
+        <div class="row"><span class="row-label">Resolução</span><span class="row-val">Not Serviced by Repair Center</span></div>
+        <div class="row"><span class="row-label">INW</span><span class="row-val">100% voucher</span></div>
+        <div class="row"><span class="row-label">OOW</span><span class="row-val">30% voucher — substituição</span></div>
+        <div class="note">Itens RX: solicitar que o cliente retire as lentes antes de enviar os óculos.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Lojas físicas Luxottica</div>
+          <div class="card-meta">Dano: Frame / Case</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge badge-ute">UTE</span>
+          <span class="badge badge-na">N/A Voucher</span>
+        </div>
+        <div class="row"><span class="row-label">Resolução</span><span class="row-val">Fechar SR como "unable to evaluate"</span></div>
+        <div class="row"><span class="row-label">Direcionamento</span><span class="row-val">Encaminhar cliente para lojas LC ou TG</span></div>
+        <div class="row"><span class="row-label">Voucher</span><span class="row-val">N/A</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Online</div>
+          <div class="card-meta">Dano: Frame / Case</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge badge-rx">RX</span>
+        </div>
+        <div class="row"><span class="row-label">Replacement</span><span class="row-val">Adicionar note pedindo que o cliente retire a lente antes de enviar</span></div>
+        <div class="row"><span class="row-label">Substitution</span><span class="row-val">Gerar voucher — lente não pode ser reutilizada em modelo diferente</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Meta Store e Revendedores</div>
+          <div class="card-meta">Dano: Frame / Case</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge badge-oow">OOW</span>
+        </div>
+        <div class="row"><span class="row-label">Resolução</span><span class="row-val">Emissão de voucher</span></div>
+        <div class="row"><span class="row-label">Substitution</span><span class="row-val">30% off — lente não pode ser reutilizada em modelo diferente</span></div>
+      </div>
+    </div>
+
+    <p class="section-label">Sem RX</p>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="card-info">
+          <div class="card-title">Meta Glasses — sem RX</div>
+          <div class="card-meta">Todos os canais</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="badges">
+          <span class="badge badge-inw">INW</span>
+          <span class="badge badge-oow">OOW</span>
+        </div>
+        <div class="row"><span class="row-label">Resolução</span><span class="row-val">Segue fluxo normal INW / OOW</span></div>
+        <div class="row"><span class="row-label">Voucher</span><span class="row-val">N/A</span></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Luxottica</span> · DW Team · Meta Glasses Policy Guide
+    </footer>
+  </div>
+
+  <script>
+    function toggle(card) {
+      card.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
